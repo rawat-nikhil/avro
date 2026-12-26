@@ -17,16 +17,8 @@ export function GlobalNav() {
         className="flex h-11 items-center bg-surface-black text-on-dark"
         aria-label="Global"
       >
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-5">
-          <Link
-            href="/"
-            className="typo-nav tracking-wide text-on-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
-            onClick={() => setOpen(false)}
-          >
-            {company.shortName}
-          </Link>
-
-          <ul className="hidden items-center gap-5 tablet:flex">
+        <div className="mx-auto flex h-full w-full max-w-360 items-center lg:justify-center justify-end px-5">
+          <ul className="hidden items-center gap-12 tablet:flex">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -87,8 +79,8 @@ export function GlobalNav() {
         </div>
       ) : null}
 
-      <div className="sticky top-11 z-40 flex h-[52px] items-center border-b border-black/8 bg-canvas-parchment/80 backdrop-blur-[20px] backdrop-saturate-180">
-        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-4 px-5">
+      <div className="sticky top-11 z-40 py-10 flex h-13 items-center border-b border-black/8 bg-canvas-parchment/80 backdrop-blur-nav backdrop-saturate-180">
+        <div className="mx-auto flex h-full w-full max-w-360 items-center justify-between gap-4 px-5">
           <Link
             href="/"
             className="flex min-h-11 items-center gap-2.5"
@@ -99,16 +91,13 @@ export function GlobalNav() {
               alt=""
               width={120}
               height={59}
-              className="h-7 w-auto"
+              className="h-12 w-auto"
               priority
             />
-            <span className="typo-tagline hidden text-ink hand:inline">
-              {company.shortName}
-            </span>
           </Link>
           <Link
             href="/contact"
-            className="inline-flex min-h-11 items-center rounded-pill bg-primary px-[22px] py-2 typo-body text-on-primary transition-transform duration-150 ease-out active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
+            className="inline-flex min-h-11 items-center rounded-pill bg-primary px-5.5 py-2 typo-body text-on-primary transition-transform duration-150 ease-out active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
             onClick={() => setOpen(false)}
           >
             Get a quotation

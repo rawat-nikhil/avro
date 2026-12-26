@@ -27,7 +27,7 @@ export default function InfrastructurePage() {
           title="One of the best tool rooms in Delhi-NCR."
           tagline="Our tool room floor: VMCs, die-sinking EDM, milling, surface grinding, tapping, laser marking and bench assembly, all under one roof."
         />
-        <ContentLock wide className="mt-12 grid items-start gap-10 laptop:grid-cols-[1.3fr_1fr]">
+        <ContentLock wide className="mt-12 grid items-start gap-10 laptop:grid-cols-split-md">
           <ProductImage
             src="/images/tool-room.jpg"
             alt="AVRO tool room with machining and assembly benches"
@@ -51,7 +51,7 @@ export default function InfrastructurePage() {
           tagline="Injection moulding on five machines from 80 to 260 T, so trials, corrections and production run back to back."
           onDark
         />
-        <ContentLock wide className="mt-12 grid items-start gap-10 laptop:grid-cols-[1.3fr_1fr]">
+        <ContentLock wide className="mt-12 grid items-start gap-10 laptop:grid-cols-split-md">
           <ProductImage
             src="/images/moulding-machine.jpg"
             alt="Injection moulding machine on the AVRO shop floor"

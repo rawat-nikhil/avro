@@ -35,7 +35,7 @@ export function PhotoCard({
   priority?: boolean;
 }) {
   return (
-    <article className="rounded-lg border border-hairline bg-canvas p-6">
+    <article className="relative rounded-lg border border-hairline bg-canvas p-6 shadow-card transition duration-500 ease-in-out hover:z-10 hover:scale-101 hover:shadow-product motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:hover:shadow-card">
       <div className="relative aspect-square overflow-hidden rounded-sm bg-canvas-parchment">
         <Image
           src={src}

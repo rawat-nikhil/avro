@@ -27,8 +27,8 @@ export function HeroTile() {
     <ProductTile tone="light">
       <ContentLock className="flex flex-col items-center text-center">
         <p className="typo-eyebrow text-primary">{company.iso}</p>
-        <h1 className="typo-hero mt-5 max-w-[18ch] text-ink">{company.headline}</h1>
-        <p className="typo-lead mt-5 max-w-[34ch] text-ink-muted-80">
+        <h1 className="typo-hero mt-5 max-w-heading text-ink">{company.headline}</h1>
+        <p className="typo-lead mt-5 max-w-lead text-ink-muted-80">
           {company.lead}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -37,7 +37,7 @@ export function HeroTile() {
             Get a quotation
           </PillLink>
         </div>
-        <div className="mt-16 w-full max-w-[720px]">
+        <div className="mt-16 w-full max-w-180">
           <ProductImage
             src="/images/hardtop-seal.jpg"
             alt="Hardtop seal section from an extrusion die program"
@@ -57,7 +57,7 @@ export function HeroTile() {
 export function ToolRoomTile() {
   return (
     <ProductTile tone="dark" padded={false}>
-      <div className="relative min-h-[70vh] overflow-hidden">
+      <div className="relative min-h-hero overflow-hidden">
         <Image
           src="/images/tool-room.jpg"
           alt="AVRO tool room floor with VMCs, EDM, grinding and bench assembly"
@@ -66,12 +66,12 @@ export function ToolRoomTile() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-surface-black/45" />
-        <div className="relative z-10 flex min-h-[70vh] flex-col items-center justify-end px-6 py-16 text-center">
+        <div className="relative z-10 flex min-h-hero flex-col items-center justify-end px-6 py-16 text-center">
           <p className="typo-eyebrow text-primary-on-dark">Infrastructure</p>
-          <h2 className="typo-display mt-4 max-w-[18ch] text-on-dark">
+          <h2 className="typo-display mt-4 max-w-heading text-on-dark">
             One of the best tool rooms in Delhi-NCR.
           </h2>
-          <p className="typo-lead mt-4 max-w-[36ch] text-body-muted">
+          <p className="typo-lead mt-4 max-w-lead-wide text-body-muted">
             VMCs, die-sinking EDM, milling, surface grinding, tapping, laser
             marking and bench assembly, all under one roof.
           </p>
@@ -88,7 +88,7 @@ export function AboutTile() {
   return (
     <ProductTile tone="parchment">
       <TileHeader eyebrow={about.eyebrow} title={about.title} />
-      <ContentLock className="mt-12 grid gap-10 laptop:grid-cols-[1.2fr_1fr] laptop:items-start">
+      <ContentLock className="mt-12 grid gap-10 laptop:grid-cols-split laptop:items-start">
         <div className="space-y-5">
           {about.paragraphs.map((p) => (
             <p key={p} className="typo-body text-ink-muted-80">
@@ -211,7 +211,7 @@ export function CadTile() {
         title="Inside a live tool design."
         tagline="Slider and insert detail from a live mould program, designed in CATIA V5."
       />
-      <ContentLock wide className="mt-12 grid gap-6 laptop:grid-cols-[1.4fr_1fr]">
+      <ContentLock wide className="mt-12 grid gap-6 laptop:grid-cols-split-lg">
         <ProductImage
           src="/images/cad-slider.jpg"
           alt="CATIA V5 slider and insert detail from a live mould program"
@@ -333,7 +333,7 @@ export function ContactCtaTile() {
         <p className="typo-eyebrow text-primary-on-dark">
           Let&apos;s build your next tool
         </p>
-        <h2 className="typo-hero mt-5 max-w-[16ch]">
+        <h2 className="typo-hero mt-5 max-w-heading-tight">
           Send us your part data.
         </h2>
         <p className="typo-lead mt-4 text-body-muted">

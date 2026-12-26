@@ -4,10 +4,10 @@ import { company, nav } from "@/lib/content";
 export function SiteFooter() {
   return (
     <footer className="bg-canvas-parchment px-6 py-16 text-ink-muted-80 laptop:px-20">
-      <div className="mx-auto grid w-full max-w-[1440px] gap-10 tablet:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-360 gap-10 tablet:grid-cols-4">
         <div>
           <p className="typo-caption-strong text-ink">{company.name}</p>
-          <p className="typo-fine mt-3 max-w-xs">{company.tagline}</p>
+          <p className="typo-fine mt-3">{company.tagline}</p>
           <p className="typo-fine mt-2">{company.iso}</p>
         </div>
         <div>
@@ -58,15 +58,11 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="typo-caption-strong text-ink">Works</p>
-          <p className="typo-caption mt-3 max-w-xs leading-[1.5]">
-            {company.address}
-          </p>
+          <p className="typo-caption mt-3 leading-normal">{company.address}</p>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex w-full max-w-[1440px] flex-col gap-2 border-t border-hairline pt-6 typo-fine text-ink-muted-48 tablet:flex-row tablet:justify-between">
-        <p>
-          Copyright © 2026 {company.name}. All rights reserved.
-        </p>
+      <div className="mx-auto mt-12 flex w-full max-w-360 flex-col gap-2 border-t border-hairline pt-6 typo-fine text-ink-muted-48 tablet:flex-row tablet:justify-between">
+        <p>Copyright © 2026 {company.name}. All rights reserved.</p>
         <p>GSTIN {company.gstin}</p>
       </div>
     </footer>

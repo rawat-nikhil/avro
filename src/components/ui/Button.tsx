@@ -6,13 +6,13 @@ type Variant = "primary" | "secondary" | "store" | "utility";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-primary text-on-primary rounded-pill px-[22px] py-[11px] typo-body min-h-11",
+    "bg-primary text-on-primary rounded-pill px-5.5 py-2.75 typo-body min-h-11",
   secondary:
-    "bg-transparent text-primary border border-primary rounded-pill px-[22px] py-[11px] typo-body min-h-11",
+    "bg-transparent text-primary border border-primary rounded-pill px-5.5 py-2.75 typo-body min-h-11",
   store:
     "bg-primary text-on-primary rounded-pill px-7 py-3.5 typo-button-lg min-h-11",
   utility:
-    "bg-ink text-on-dark rounded-sm px-[15px] py-2 typo-caption min-h-11",
+    "bg-ink text-on-dark rounded-sm px-3.75 py-2 typo-caption min-h-11",
 };
 
 type Common = {

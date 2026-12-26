@@ -50,7 +50,7 @@ export default function QualityPage() {
 
       <ProductTile tone="dark">
         <ContentLock className="flex flex-col items-center text-center">
-          <p className="typo-lead-airy max-w-[40ch] text-on-dark">{whyStay}</p>
+          <p className="typo-lead-airy max-w-quote text-on-dark">{whyStay}</p>
           <div className="mt-8">
             <PillLink href="/contact">Start a program</PillLink>
           </div>

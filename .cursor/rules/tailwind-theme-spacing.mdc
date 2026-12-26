@@ -1,0 +1,47 @@
+---
+description: Prefer Tailwind theme values over arbitrary pixel classes
+globs: **/*.{tsx,jsx}
+alwaysApply: false
+---
+
+# Tailwind theme spacing
+
+Do not use arbitrary pixel utilities in `className` (`max-w-[1440px]`, `px-[22px]`, `h-[52px]`).
+
+## Use the spacing scale
+
+Tailwind spacing is `N * 0.25rem` (4px at 16px root). Divide pixel intent by 4:
+
+```tsx
+// BAD
+<div className="max-w-[1440px] px-[22px] h-[52px]" />
+
+// GOOD
+<div className="max-w-360 px-5.5 h-13" />
+```
+
+## Prefer named `@theme` tokens
+
+When [globals.css](src/app/globals.css) already defines a token, use it (`py-section`, `gap-xxl`, `rounded-pill`).
+
+## Named tokens for non-spacing units
+
+Do not leave `ch`, `vh`, or `fr` arbitrary values in `className`. Add them under `@theme inline` first:
+
+```tsx
+// BAD
+<h1 className="max-w-[18ch]" />
+<div className="min-h-[70vh] laptop:grid-cols-[1.3fr_1fr]" />
+
+// GOOD
+<h1 className="max-w-heading" />
+<div className="min-h-hero laptop:grid-cols-split-md" />
+```
+
+Unitless line-height uses the scale (`leading-normal`, not `leading-[1.5]`).
+
+Prefer layout utilities like `mx-6 max-w-180` instead of `w-[min(720px,calc(100%-48px))]`.
+
+## New values
+
+Add them under `@theme inline` in globals.css (e.g. `--blur-nav: 20px`, `--max-width-heading: 18ch`), then use `backdrop-blur-nav` / `max-w-heading`. Do not hardcode units in JSX.

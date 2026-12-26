@@ -33,7 +33,10 @@
   --radius-pill: 9999px;
   --radius-full: 9999px;
 
+  --shadow-card: 2px 3px 12px 0 rgb(0 0 0 / 0.08);
   --shadow-product: 3px 5px 30px 0 rgb(0 0 0 / 0.22);
+
+  --scale-101: 1.01;
 
   --spacing-section: 80px;
   --spacing-xxl: 48px;
@@ -49,6 +52,21 @@
   --breakpoint-tablet: 834px;
   --breakpoint-laptop: 1069px;
   --breakpoint-wide: 1441px;
+
+  --blur-nav: 20px;
+
+  --max-width-heading-tight: 16ch;
+  --max-width-heading: 18ch;
+  --max-width-lead: 34ch;
+  --max-width-lead-wide: 36ch;
+  --max-width-quote: 40ch;
+
+  --min-height-hero: 70vh;
+  --min-height-empty: 50vh;
+
+  --grid-template-columns-split: 1.2fr 1fr;
+  --grid-template-columns-split-md: 1.3fr 1fr;
+  --grid-template-columns-split-lg: 1.4fr 1fr;
 }
 
 html {

@@ -32,7 +32,7 @@ export function ProductTile({
         "w-full rounded-none",
         tones[tone],
         padded &&
-          "px-6 py-12 tablet:px-12 tablet:py-20 laptop:px-20 laptop:py-[80px]",
+          "px-6 py-12 tablet:px-12 tablet:py-20 laptop:px-20",
         className,
       )}
     >
@@ -57,7 +57,7 @@ export function TileHeader({
   return (
     <header
       className={cn(
-        "mx-auto max-w-[980px]",
+        "mx-auto max-w-245",
         align === "center" ? "text-center" : "text-left",
       )}
     >
@@ -99,7 +99,7 @@ export function ContentLock({
     <div
       className={cn(
         "mx-auto w-full",
-        wide ? "max-w-[1440px]" : "max-w-[980px]",
+        wide ? "max-w-360" : "max-w-245",
         className,
       )}
     >
