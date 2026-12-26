@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import { capabilities, engagement, screenToSteel } from "@/lib/content";
+import { PillLink } from "@/components/ui/Button";
+import { UtilityCard } from "@/components/ui/Card";
+import { ProductImage } from "@/components/ui/ProductImage";
+import {
+  ContentLock,
+  ProductTile,
+  TileHeader,
+} from "@/components/sections/ProductTile";
+
+export const metadata: Metadata = {
+  title: "Capabilities",
+  description: "Six capabilities, one team — design, tool build and moulded supply.",
+};
+
+export default function CapabilitiesPage() {
+  return (
+    <>
+      <ProductTile tone="light">
+        <TileHeader
+          eyebrow="What we do"
+          title="Six capabilities, one team."
+          tagline="One vendor answers for design, tool build and moulded supply."
+        />
+        <ContentLock
+          wide
+          className="mt-12 grid gap-5 phone:grid-cols-2 laptop:grid-cols-3"
+        >
+          {capabilities.map((c) => (
+            <UtilityCard key={c.title} title={c.title} body={c.body} />
+          ))}
+        </ContentLock>
+        <ContentLock className="mt-10">
+          <p className="rounded-lg bg-surface-tile-1 px-6 py-5 text-center typo-caption-strong text-on-dark">
+            {engagement}
+          </p>
+        </ContentLock>
+      </ProductTile>
+
+      <ProductTile tone="dark">
+        <ContentLock wide className="grid items-center gap-12 laptop:grid-cols-2">
+          <div>
+            <p className="typo-eyebrow text-primary-on-dark">From screen to steel</p>
+            <h2 className="typo-display mt-4">CATIA V5. Checklist. Then steel.</h2>
+            <div className="mt-8 grid gap-6">
+              {screenToSteel.map((item) => (
+                <div key={item.title}>
+                  <h3 className="typo-body-strong text-on-dark">{item.title}</h3>
+                  <p className="typo-body mt-1 text-body-muted">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <ProductImage
+            src="/images/cad-slider.jpg"
+            alt="Slider and insert detail designed in CATIA V5"
+            width={1600}
+            height={900}
+            priority
+          />
+        </ContentLock>
+      </ProductTile>
+
+      <ProductTile tone="parchment">
+        <ContentLock className="flex flex-col items-center text-center">
+          <h2 className="typo-display">Send part data. Get a DFM-backed quote.</h2>
+          <div className="mt-8">
+            <PillLink href="/contact">Get a quotation</PillLink>
+          </div>
+        </ContentLock>
+      </ProductTile>
+    </>
+  );
+}
