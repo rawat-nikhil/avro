@@ -1,0 +1,54 @@
+{
+  "status": "Draft for review",
+  "companyFacts": "src/lib/content.ts",
+  "references": {
+    "quotationInputs": "https://satyammould.com/how-to-customization-the-plastic-injection-mould/",
+    "toolmakingSequence": "http://www.kartikmouldsanddies.com/",
+    "machineGrouping": "https://marutiindia.co.in/infrastructure/",
+    "productCategories": ["https://marutiindia.co.in/plastic-moulds/", "https://marutiindia.co.in/casting-dies/"]
+  },
+  "sections": [
+    {
+      "route": "/contact",
+      "title": "What should I send for a mould quotation?",
+      "body": "Start with a drawing, a 3D model or a sample. If you only have a sample, share photos from several angles with its overall dimensions. Mark the surfaces that seal or locate against another part.",
+      "optionalDetails": [
+        "Material grade and melt flow index, if known",
+        "Critical dimensions, tolerances and surface finish",
+        "Expected production volume and preferred cavity count",
+        "Press model and any tooling constraints",
+        "Target date for first samples"
+      ]
+    },
+    {
+      "route": "/engineering",
+      "title": "How will the part come out of the mould?",
+      "body": "A clip can lock onto the tool just as it locks onto a seal. Before machining, AVRO reviews the release direction and checks where sliders or lifters need room to move. The 3D design also shows how cooling channels and vents fit around the cavity.",
+      "image": "/images/cad-slider.jpg"
+    },
+    {
+      "route": "/infrastructure",
+      "title": "From machining to assembly",
+      "body": "AVRO machines mould components on vertical machining centres and uses die-sinking EDM for fine cavity features. Grinding, polishing and assembly take place in the same tool room in Binola.",
+      "image": "/images/tool-room.jpg"
+    },
+    {
+      "route": "/products",
+      "title": "Where the seal changes shape",
+      "body": "An extrusion die forms the continuous profile of a rubber seal. At a door corner, a moulded joint connects the extruded sections. AVRO makes tooling for both operations, along with end-cap moulds and fixtures for notching and punching.",
+      "image": "/images/corner-joint.jpg"
+    },
+    {
+      "route": "/products",
+      "title": "Plastic injection moulds and aluminium die-casting dies",
+      "body": "The material determines the tooling process. Injection moulds form plastic parts such as push clips and cover plates. Die-casting dies shape molten aluminium. See the open tooling alongside the part it produces.",
+      "image": "/images/diecast-with-part.jpg"
+    },
+    {
+      "route": "/quality",
+      "title": "What happens at the first trial?",
+      "body": "AVRO runs the first mould trial, known as T0, in-house. The trial report records what needs to change. The team corrects the tool and repeats the trial as needed before sign-off.",
+      "image": "/images/moulding-machine.jpg"
+    }
+  ]
+}
