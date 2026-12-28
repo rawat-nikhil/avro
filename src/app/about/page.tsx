@@ -35,8 +35,13 @@ export default function AboutPage() {
             </div>
             <h2 className="sr-only">Key figures</h2>
             <div className="grid gap-4 phone:grid-cols-2">
-              {stats.map((s) => (
-                <StatCard key={s.value} value={s.value} label={s.label} />
+              {stats.map((s, i) => (
+                <StatCard
+                  key={s.value}
+                  value={s.value}
+                  label={s.label}
+                  delay={i * 120}
+                />
               ))}
             </div>
           </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CountUp } from "@/components/ui/CountUp";
 import { cn } from "@/lib/cn";
 
 export function UtilityCard({
@@ -55,10 +56,12 @@ export function StatCard({
   value,
   label,
   onDark,
+  delay,
 }: {
   value: string;
   label: string;
   onDark?: boolean;
+  delay?: number;
 }) {
   return (
     <div
@@ -75,7 +78,7 @@ export function StatCard({
           onDark ? "text-on-dark" : "text-ink",
         )}
       >
-        {value}
+        <CountUp value={value} delay={delay} />
       </p>
       <p
         className={cn(

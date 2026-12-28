@@ -113,13 +113,41 @@ export const programsPage = {
 } as const;
 
 export const engagementSteps = [
-  "Part data / sample",
-  "DFM & quotation",
-  "Design approval",
-  "Weekly time plan",
-  "T0 trial",
-  "Corrections",
-  "Dispatch",
+  {
+    n: "01",
+    title: "Part data / sample",
+    body: "CAD, drawings, or a physical sample.",
+  },
+  {
+    n: "02",
+    title: "DFM & quotation",
+    body: "Feasibility review and a DFM-backed quote.",
+  },
+  {
+    n: "03",
+    title: "Design approval",
+    body: "Checklist-approved 3D before steel is cut.",
+  },
+  {
+    n: "04",
+    title: "Weekly time plan",
+    body: "Shared week-wise plan, tracked against actuals.",
+  },
+  {
+    n: "05",
+    title: "T0 trial",
+    body: "First shots in-house, with a trial report.",
+  },
+  {
+    n: "06",
+    title: "Corrections",
+    body: "Loops until sign-off.",
+  },
+  {
+    n: "07",
+    title: "Dispatch",
+    body: "On the committed date.",
+  },
 ] as const;
 
 export const productStories = [

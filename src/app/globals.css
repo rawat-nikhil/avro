@@ -208,6 +208,10 @@ body {
   .typo-display {
     font-size: 34px;
   }
+  .typo-display-md {
+    font-size: 21px;
+    line-height: 1.24;
+  }
   .typo-lead {
     font-size: 21px;
   }
@@ -219,6 +223,9 @@ body {
   }
   .typo-display {
     font-size: 28px;
+  }
+  .typo-display-md {
+    font-size: 19px;
   }
 }
 
