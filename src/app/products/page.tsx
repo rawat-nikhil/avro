@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { products, toolBuilds } from "@/lib/content";
-import { PhotoCard } from "@/components/ui/Card";
+import { productStories } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
+import { ProductImage } from "@/components/ui/ProductImage";
 import {
-  ContentLock,
-  ProductTile,
-  TileHeader,
-} from "@/components/sections/ProductTile";
+  Chapter,
+  ChapterHeader,
+  ChapterInner,
+} from "@/components/sections/Chapter";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -17,38 +17,47 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <ProductTile tone="light">
-        <TileHeader
-          eyebrow="Products & applications"
-          title="From our toolroom to the sealing line."
-        />
-        <ContentLock
-          wide
-          className="mt-12 grid gap-5 phone:grid-cols-2 laptop:grid-cols-4"
-        >
-          {products.map((p, i) => (
-            <PhotoCard key={p.src} {...p} priority={i < 4} />
-          ))}
-        </ContentLock>
-      </ProductTile>
+      <Chapter tone="light">
+        <ChapterInner wide>
+          <ChapterHeader
+            eyebrow="Products & applications"
+            title="From our toolroom to the sealing line."
+          />
+        </ChapterInner>
+      </Chapter>
 
-      <ProductTile tone="parchment">
-        <TileHeader
-          eyebrow="Tool builds"
-          title="Complete moulds and special-purpose machines."
-        />
-        <ContentLock
-          wide
-          className="mt-12 grid gap-5 phone:grid-cols-2 laptop:grid-cols-3"
+      {productStories.map((story, index) => (
+        <Chapter
+          key={story.title}
+          tone={index % 2 === 0 ? "parchment" : "light"}
         >
-          {toolBuilds.map((p) => (
-            <PhotoCard key={p.src} {...p} />
-          ))}
-        </ContentLock>
-      </ProductTile>
+          <ChapterInner wide>
+            <ChapterHeader
+              eyebrow={story.eyebrow}
+              title={story.title}
+              tagline={story.body}
+            />
+            <div className="mt-12 grid gap-6 phone:grid-cols-2 laptop:grid-cols-4">
+              {story.images.map((img) => (
+                <figure key={img.src}>
+                  <ProductImage
+                    src={img.src}
+                    alt={img.alt}
+                    width={900}
+                    height={900}
+                  />
+                  <figcaption className="typo-caption mt-3 text-ink-muted-48">
+                    {img.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </ChapterInner>
+        </Chapter>
+      ))}
 
-      <ProductTile tone="dark">
-        <ContentLock className="flex flex-col items-center text-center">
+      <Chapter tone="dark">
+        <ChapterInner className="flex flex-col items-center text-center">
           <h2 className="typo-display">Need a similar tool?</h2>
           <p className="typo-lead mt-4 text-body-muted">
             Send part data or a sample. We return a DFM-backed quotation.
@@ -56,8 +65,8 @@ export default function ProductsPage() {
           <div className="mt-8">
             <PillLink href="/contact">Get a quotation</PillLink>
           </div>
-        </ContentLock>
-      </ProductTile>
+        </ChapterInner>
+      </Chapter>
     </>
   );
 }

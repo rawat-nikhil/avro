@@ -21,10 +21,180 @@ export const company = {
 export const nav = [
   { href: "/about", label: "About" },
   { href: "/capabilities", label: "Capabilities" },
+  { href: "/engineering", label: "Engineering" },
   { href: "/infrastructure", label: "Infrastructure" },
+  { href: "/programs", label: "Programs" },
   { href: "/products", label: "Products" },
   { href: "/quality", label: "Quality" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+export const homeChapters = [
+  {
+    href: "/infrastructure",
+    eyebrow: "Infrastructure",
+    title: "One of the best tool rooms in Delhi-NCR.",
+    image: "/images/tool-room.jpg",
+    alt: "AVRO tool room with VMCs, EDM and assembly benches",
+    width: 1672,
+    height: 941,
+  },
+  {
+    href: "/engineering",
+    eyebrow: "Design & engineering",
+    title: "Engineered before it is machined.",
+    image: "/images/cad-slider.jpg",
+    alt: "Slider and insert detail designed in CATIA V5",
+    width: 1600,
+    height: 900,
+  },
+  {
+    href: "/products",
+    eyebrow: "Products",
+    title: "From our toolroom to the sealing line.",
+    image: "/images/extrusion-dies.jpg",
+    alt: "Wire-cut rubber extrusion dies",
+    width: 1200,
+    height: 900,
+  },
+  {
+    href: "/quality",
+    eyebrow: "Quality",
+    title: "Serving quality simply.",
+    image: "/images/plastic-mould.jpg",
+    alt: "Complete plastic injection mould build",
+    width: 1200,
+    height: 900,
+  },
+] as const;
+
+export const engineeringPage = {
+  eyebrow: "Design & engineering",
+  heroTitle: "Engineered before it is machined.",
+  heroTagline:
+    "CATIA V5, mould-flow simulation, and a 59-point checklist before steel is cut.",
+  screenTitle: "From screen to steel",
+  screenTagline:
+    "Slider and insert detail from a live mould program, designed in CATIA V5.",
+  toolDesignTitle: "Inside a live tool design",
+  toolDesignTagline:
+    "Mould base with slider packs, weather-seal corner-mould mechanisms and multi-plate tool designs, from live programs.",
+} as const;
+
+export const programsPage = {
+  eyebrow: "Program experience",
+  title: "Trusted on automotive sealing programs.",
+} as const;
+
+export const engagementSteps = [
+  "Part data / sample",
+  "DFM & quotation",
+  "Design approval",
+  "Weekly time plan",
+  "T0 trial",
+  "Corrections",
+  "Dispatch",
+] as const;
+
+export const productStories = [
+  {
+    eyebrow: "Extrusion & seals",
+    title: "Dies and profiles for EPDM sealing lines.",
+    body: "Wire-cut rubber extrusion dies, moulded corner joints on extruded seal, and EPDM profile development for hood, door and tailgate programs.",
+    images: [
+      {
+        src: "/images/extrusion-dies.jpg",
+        alt: "Wire-cut rubber extrusion dies",
+        caption: "Wire-cut rubber extrusion dies",
+      },
+      {
+        src: "/images/corner-joint.jpg",
+        alt: "Moulded corner joint on extruded seal",
+        caption: "Moulded corner joint on extruded seal",
+      },
+      {
+        src: "/images/epdm-profiles.jpg",
+        alt: "EPDM sealing profiles",
+        caption: "EPDM sealing profiles",
+      },
+    ],
+  },
+  {
+    eyebrow: "Moulded components",
+    title: "Clips, covers and in-house tooling for seal assemblies.",
+    body: "Injection-moulded clips and fasteners, textured and gloss cover plates, plus preforming and end-cap tooling designed on our floor.",
+    images: [
+      {
+        src: "/images/push-clips.jpg",
+        alt: "Plastic push clips and fasteners",
+        caption: "Plastic push clips & fasteners",
+      },
+      {
+        src: "/images/cover-textured.jpg",
+        alt: "Injection-moulded cover plate, textured",
+        caption: "Cover plate, textured finish",
+      },
+      {
+        src: "/images/cover-gloss.jpg",
+        alt: "Injection-moulded cover plate, gloss finish",
+        caption: "Cover plate, gloss finish",
+      },
+      {
+        src: "/images/preforming-tool.jpg",
+        alt: "Seal preforming tooling designed in-house",
+        caption: "Seal preforming tooling",
+      },
+      {
+        src: "/images/endcap-mould.jpg",
+        alt: "End-cap mould designed in-house",
+        caption: "End-cap mould",
+      },
+    ],
+  },
+  {
+    eyebrow: "Injection & die-cast moulds",
+    title: "Complete mould builds ready for trial.",
+    body: "Plastic injection moulds and aluminium die-casting tools built, assembled and corrected in-house before dispatch.",
+    images: [
+      {
+        src: "/images/plastic-mould.jpg",
+        alt: "Complete plastic injection mould",
+        caption: "Plastic injection mould, complete build",
+      },
+      {
+        src: "/images/mould-halves.jpg",
+        alt: "Injection mould core and cavity halves",
+        caption: "Core and cavity halves",
+      },
+      {
+        src: "/images/diecast-mould.jpg",
+        alt: "Aluminium die-casting mould",
+        caption: "Aluminium die-casting mould",
+      },
+      {
+        src: "/images/diecast-with-part.jpg",
+        alt: "Die-casting mould with cast part",
+        caption: "Die-casting mould with cast part",
+      },
+    ],
+  },
+  {
+    eyebrow: "Special-purpose machines",
+    title: "SPMs built for weatherstrip and seal operations.",
+    body: "Notching and punching machines engineered around your seal geometry and cycle-time targets.",
+    images: [
+      {
+        src: "/images/notching-spm.jpg",
+        alt: "Weather-strip notching special purpose machine",
+        caption: "Weather-strip notching SPM",
+      },
+      {
+        src: "/images/punching-spm.jpg",
+        alt: "Seal punching special purpose machine",
+        caption: "Seal punching SPM",
+      },
+    ],
+  },
 ] as const;
 
 export const stats = [

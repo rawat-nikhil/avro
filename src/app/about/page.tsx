@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  about,
-  company,
-  confidentiality,
-  programs,
-  stats,
-} from "@/lib/content";
+import { about, company, stats } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
-import { ProductImage } from "@/components/ui/ProductImage";
 import { StatCard } from "@/components/ui/Card";
 import {
-  ContentLock,
-  ProductTile,
-  TileHeader,
-} from "@/components/sections/ProductTile";
+  Chapter,
+  ChapterHeader,
+  ChapterInner,
+} from "@/components/sections/Chapter";
 
 export const metadata: Metadata = {
   title: "About",
@@ -24,80 +17,39 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <ProductTile tone="light">
-        <TileHeader
-          eyebrow={about.eyebrow}
-          title={about.title}
-          tagline={company.lead}
-        />
-        <ContentLock className="mt-12 space-y-5">
-          {about.paragraphs.map((p) => (
-            <p key={p} className="typo-body text-ink-muted-80">
-              {p}
-            </p>
-          ))}
-          <p className="typo-body-strong text-ink">{about.callout}</p>
-        </ContentLock>
-      </ProductTile>
-
-      <ProductTile tone="parchment">
-        <ContentLock
-          wide
-          className="grid gap-4 phone:grid-cols-2 laptop:grid-cols-4"
-        >
-          {stats.map((s) => (
-            <StatCard key={s.value} value={s.value} label={s.label} />
-          ))}
-        </ContentLock>
-      </ProductTile>
-
-      <ProductTile tone="dark">
-        <TileHeader
-          eyebrow="Program experience"
-          title="Trusted on automotive sealing programs."
-          onDark
-        />
-        <ContentLock
-          wide
-          className="mt-12 grid items-start gap-12 laptop:grid-cols-2"
-        >
-          <ul className="space-y-5">
-            {programs.map((item) => (
-              <li key={item} className="typo-body text-body-muted">
-                {item}
-              </li>
-            ))}
-            <li className="typo-caption-strong text-on-dark">
-              {confidentiality}
-            </li>
-          </ul>
-          <div className="grid gap-4">
-            <ProductImage
-              src="/images/hardtop-seal.jpg"
-              alt="Hardtop seal section from an extrusion die program"
-              width={1448}
-              height={1086}
-            />
-            <div className="grid grid-cols-2 gap-4">
-              <ProductImage
-                src="/images/seal-in-hand.jpg"
-                alt="Moulded seal joint held in hand"
-                width={819}
-                height={546}
-              />
-              <ProductImage
-                src="/images/seal-clip-part.jpg"
-                alt="Injection-moulded clip for a sealing assembly"
-                width={819}
-                height={546}
-              />
+      <Chapter tone="light">
+        <ChapterInner wide>
+          <ChapterHeader
+            eyebrow={about.eyebrow}
+            title={about.title}
+            tagline={company.lead}
+          />
+          <div className="mt-16 grid gap-12 laptop:grid-cols-split laptop:items-start">
+            <div className="space-y-5">
+              {about.paragraphs.map((p) => (
+                <p key={p} className="typo-body text-ink-muted-80">
+                  {p}
+                </p>
+              ))}
+              <p className="typo-body-strong text-ink">{about.callout}</p>
+            </div>
+            <h2 className="sr-only">Key figures</h2>
+            <div className="grid gap-4 phone:grid-cols-2">
+              {stats.map((s) => (
+                <StatCard key={s.value} value={s.value} label={s.label} />
+              ))}
             </div>
           </div>
-        </ContentLock>
-      </ProductTile>
+          <div className="mt-12">
+            <PillLink href="/programs" variant="secondary">
+              Program experience
+            </PillLink>
+          </div>
+        </ChapterInner>
+      </Chapter>
 
-      <ProductTile tone="light">
-        <ContentLock className="flex flex-col items-center text-center">
+      <Chapter tone="parchment">
+        <ChapterInner className="flex flex-col items-center text-center">
           <Image
             src="/images/logo.jpg"
             alt={company.name}
@@ -110,8 +62,8 @@ export default function AboutPage() {
           <div className="mt-8">
             <PillLink href="/contact">Work with us</PillLink>
           </div>
-        </ContentLock>
-      </ProductTile>
+        </ChapterInner>
+      </Chapter>
     </>
   );
 }

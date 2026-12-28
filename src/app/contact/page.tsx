@@ -5,10 +5,10 @@ import { company } from "@/lib/content";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { TextLink } from "@/components/ui/Button";
 import {
-  ContentLock,
-  ProductTile,
-  TileHeader,
-} from "@/components/sections/ProductTile";
+  Chapter,
+  ChapterHeader,
+  ChapterInner,
+} from "@/components/sections/Chapter";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <ProductTile tone="light">
-        <TileHeader
+    <Chapter tone="light">
+      <ChapterInner wide>
+        <ChapterHeader
           eyebrow="Let's build your next tool"
           title="Send us your part data."
           tagline="Get a DFM-backed quotation."
         />
-        <ContentLock className="mt-12 grid gap-12 laptop:grid-cols-2">
+        <div className="mt-16 grid gap-16 laptop:grid-cols-2">
           <ContactForm />
           <div>
             <dl className="space-y-6">
@@ -76,9 +76,9 @@ export default function ContactPage() {
               {company.name} — {company.tagline}
             </p>
           </div>
-        </ContentLock>
-      </ProductTile>
-    </>
+        </div>
+      </ChapterInner>
+    </Chapter>
   );
 }
 

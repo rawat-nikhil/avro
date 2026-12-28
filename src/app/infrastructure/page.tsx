@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   machining,
   moulding,
   plantUtilities,
 } from "@/lib/content";
 import { StatCard } from "@/components/ui/Card";
-import { ProductImage } from "@/components/ui/ProductImage";
 import {
-  ContentLock,
-  ProductTile,
-  TileHeader,
-} from "@/components/sections/ProductTile";
+  Chapter,
+  ChapterHeader,
+  ChapterInner,
+} from "@/components/sections/Chapter";
 
 export const metadata: Metadata = {
   title: "Infrastructure",
@@ -21,61 +21,89 @@ export const metadata: Metadata = {
 export default function InfrastructurePage() {
   return (
     <>
-      <ProductTile tone="light">
-        <TileHeader
-          eyebrow="Infrastructure"
-          title="One of the best tool rooms in Delhi-NCR."
-          tagline="Our tool room floor: VMCs, die-sinking EDM, milling, surface grinding, tapping, laser marking and bench assembly, all under one roof."
-        />
-        <ContentLock wide className="mt-12 grid items-start gap-10 laptop:grid-cols-split-md">
-          <ProductImage
-            src="/images/tool-room.jpg"
-            alt="AVRO tool room with machining and assembly benches"
-            width={1672}
-            height={941}
-            priority
+      <Chapter tone="light">
+        <ChapterInner wide>
+          <ChapterHeader
+            eyebrow="Infrastructure"
+            title="One of the best tool rooms in Delhi-NCR."
+            tagline="Our tool room floor: VMCs, die-sinking EDM, milling, surface grinding, tapping, laser marking and bench assembly, all under one roof."
           />
-          <SpecTable title="Machining & tooling" rows={machining} />
-        </ContentLock>
-        <ContentLock className="mt-8">
-          <p className="rounded-lg bg-surface-tile-1 px-6 py-5 text-center typo-caption-strong text-on-dark">
+          <div className="mt-16 grid items-start gap-10 laptop:grid-cols-split-md">
+            <ToolRoomImage />
+            <SpecTable title="Machining & tooling" rows={machining} />
+          </div>
+          <p className="mt-8 rounded-lg bg-surface-tile-1 px-6 py-5 text-center typo-caption-strong text-on-dark">
             Fourth VMC being added · VMC tables 600 × 400 to 1000 × 600 mm
           </p>
-        </ContentLock>
-      </ProductTile>
+        </ChapterInner>
+      </Chapter>
 
-      <ProductTile tone="dark">
-        <TileHeader
-          eyebrow="Moulding shop & plant utilities"
-          title="Trials and production on our own floor."
-          tagline="Injection moulding on five machines from 80 to 260 T, so trials, corrections and production run back to back."
-          onDark
-        />
-        <ContentLock wide className="mt-12 grid items-start gap-10 laptop:grid-cols-split-md">
-          <ProductImage
-            src="/images/moulding-machine.jpg"
-            alt="Injection moulding machine on the AVRO shop floor"
-            width={1856}
-            height={696}
+      <Chapter tone="dark">
+        <ChapterInner wide>
+          <ChapterHeader
+            eyebrow="Moulding shop & plant utilities"
+            title="Trials and production on our own floor."
+            tagline="Injection moulding on five machines from 80 to 260 T, so trials, corrections and production run back to back."
+            onDark
           />
-          <SpecTable title="Moulding & trials" rows={moulding} dark />
-        </ContentLock>
-        <ContentLock
-          wide
-          className="mt-10 grid gap-4 phone:grid-cols-3"
-        >
-          {plantUtilities.map((u) => (
-            <StatCard key={u.value} value={u.value} label={u.label} onDark />
-          ))}
-        </ContentLock>
-        <ContentLock className="mt-8">
-          <p className="text-center typo-body-strong text-on-dark">
+          <div className="mt-16 grid items-start gap-10 laptop:grid-cols-split-md">
+            <MouldingImage />
+            <SpecTable title="Moulding & trials" rows={moulding} dark />
+          </div>
+          <div className="mt-10 grid gap-4 phone:grid-cols-3">
+            {plantUtilities.map((u) => (
+              <StatCard key={u.value} value={u.value} label={u.label} onDark />
+            ))}
+          </div>
+          <p className="mt-10 text-center typo-body-strong text-on-dark">
             Tool room, mould trials and production moulding sit in the same
             building, so a T0 trial never waits on an outside vendor.
           </p>
-        </ContentLock>
-      </ProductTile>
+        </ChapterInner>
+      </Chapter>
     </>
+  );
+}
+
+function ToolRoomImage() {
+  return (
+    <ShopImage
+      src="/images/tool-room.jpg"
+      alt="AVRO tool room with machining and assembly benches"
+      priority
+    />
+  );
+}
+
+function MouldingImage() {
+  return (
+    <ShopImage
+      src="/images/moulding-machine.jpg"
+      alt="Injection moulding machine on the AVRO shop floor"
+    />
+  );
+}
+
+function ShopImage({
+  src,
+  alt,
+  priority,
+}: {
+  src: string;
+  alt: string;
+  priority?: boolean;
+}) {
+  return (
+    <div className="relative aspect-video overflow-hidden rounded-lg">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 1068px) 100vw, 60vw"
+        className="object-cover"
+        priority={priority}
+      />
+    </div>
   );
 }
 
