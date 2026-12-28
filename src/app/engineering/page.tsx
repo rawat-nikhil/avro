@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import {
   engineering,
   engineeringPage,
@@ -14,10 +14,7 @@ import {
   ChapterInner,
 } from "@/components/sections/Chapter";
 
-export const metadata: Metadata = {
-  title: "Engineering",
-  description: engineeringPage.heroTagline,
-};
+export const metadata = pageMetadata("/engineering");
 
 export default function EngineeringPage() {
   return (
@@ -25,6 +22,7 @@ export default function EngineeringPage() {
       <Chapter tone="light">
         <ChapterInner wide>
           <ChapterHeader
+            as="h1"
             eyebrow={engineeringPage.eyebrow}
             title={engineeringPage.heroTitle}
             tagline={engineeringPage.heroTagline}

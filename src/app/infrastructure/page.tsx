@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import {
   infrastructureMachining,
@@ -14,11 +14,7 @@ import {
   ChapterInner,
 } from "@/components/sections/Chapter";
 
-export const metadata: Metadata = {
-  title: "Infrastructure",
-  description:
-    "Tool room, mould trials and production moulding in the same building.",
-};
+export const metadata = pageMetadata("/infrastructure");
 
 export default function InfrastructurePage() {
   return (
@@ -26,8 +22,9 @@ export default function InfrastructurePage() {
       <Chapter tone="light">
         <ChapterInner wide>
           <ChapterHeader
+            as="h1"
             eyebrow="Infrastructure"
-            title="One of the best tool rooms in Delhi-NCR."
+            title="Inside our tool room near Manesar."
             tagline="Our tool room floor: VMCs, die-sinking EDM, milling, surface grinding, tapping, laser marking and bench assembly, all under one roof."
           />
           <div className="mt-16 grid items-start gap-10 laptop:grid-cols-split-md">

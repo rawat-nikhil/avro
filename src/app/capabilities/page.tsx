@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { capabilities, engagement, screenToSteel } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
 import { UtilityCard } from "@/components/ui/Card";
@@ -9,10 +9,7 @@ import {
   ChapterInner,
 } from "@/components/sections/Chapter";
 
-export const metadata: Metadata = {
-  title: "Capabilities",
-  description: "Six capabilities, one team — design, tool build and moulded supply.",
-};
+export const metadata = pageMetadata("/capabilities");
 
 export default function CapabilitiesPage() {
   return (
@@ -20,14 +17,18 @@ export default function CapabilitiesPage() {
       <Chapter tone="light">
         <ChapterInner wide>
           <ChapterHeader
+            as="h1"
             eyebrow="What we do"
-            title="Six capabilities, one team."
+            title="Mould design, toolmaking and production."
             tagline="One vendor answers for design, tool build and moulded supply."
           />
           <div className="mt-16 grid gap-5 phone:grid-cols-2 laptop:grid-cols-3">
             {capabilities.map((c) => (
               <UtilityCard key={c.title} title={c.title} body={c.body} />
             ))}
+          </div>
+          <div className="mt-8">
+            <PillLink href="/injection-moulding">Explore plastic injection moulding</PillLink>
           </div>
           <p className="mt-12 rounded-lg bg-surface-tile-1 px-6 py-5 text-center typo-caption-strong text-on-dark">
             {engagement}

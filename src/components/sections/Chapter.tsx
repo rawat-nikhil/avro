@@ -67,12 +67,14 @@ export function ChapterInner({
 }
 
 export function ChapterHeader({
+  as: Heading = "h2",
   eyebrow,
   title,
   tagline,
   align = "left",
   onDark,
 }: {
+  as?: "h1" | "h2";
   eyebrow?: string;
   title: string;
   tagline?: string;
@@ -97,7 +99,7 @@ export function ChapterHeader({
           {eyebrow}
         </p>
       ) : null}
-      <h1 className="typo-display">{title}</h1>
+      <Heading className="typo-display">{title}</Heading>
       {tagline ? (
         <p
           className={cn(

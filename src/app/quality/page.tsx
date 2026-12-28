@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { processSteps, qualityCards, whyStay } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
 import { UtilityCard } from "@/components/ui/Card";
@@ -8,10 +8,7 @@ import {
   ChapterInner,
 } from "@/components/sections/Chapter";
 
-export const metadata: Metadata = {
-  title: "Quality",
-  description: "ISO 9001:2015 certified design, machining and moulding.",
-};
+export const metadata = pageMetadata("/quality");
 
 export default function QualityPage() {
   return (
@@ -19,8 +16,9 @@ export default function QualityPage() {
       <Chapter tone="light">
         <ChapterInner wide>
           <ChapterHeader
+            as="h1"
             eyebrow="Quality & process"
-            title="Serving quality simply."
+            title="Quality checks and mould trials."
             tagline="Certified system. Checked at every step. Promises kept visible."
           />
           <div className="mt-16 grid gap-5 tablet:grid-cols-3">

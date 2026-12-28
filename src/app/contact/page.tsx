@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { company } from "@/lib/content";
@@ -10,18 +10,16 @@ import {
   ChapterInner,
 } from "@/components/sections/Chapter";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Send part data and get a DFM-backed quotation.",
-};
+export const metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
   return (
     <Chapter tone="light">
       <ChapterInner wide>
         <ChapterHeader
+          as="h1"
           eyebrow="Let's build your next tool"
-          title="Send us your part data."
+          title="Request a tooling or moulding quote."
           tagline="Get a DFM-backed quotation."
         />
         <div className="mt-16 grid gap-16 laptop:grid-cols-2">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { productStories } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
 import { ProductImage } from "@/components/ui/ProductImage";
@@ -9,11 +9,7 @@ import {
 } from "@/components/sections/Chapter";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description:
-    "Weatherstrip sealing tooling, plastic moulds and moulded plastic components.",
-};
+export const metadata = pageMetadata("/products");
 
 export default function ProductsPage() {
   return (
@@ -21,8 +17,9 @@ export default function ProductsPage() {
       <Chapter tone="light">
         <ChapterInner wide>
           <ChapterHeader
+            as="h1"
             eyebrow="Products & applications"
-            title="From our toolroom to the sealing line."
+            title="Moulds, dies and automotive sealing components."
           />
         </ChapterInner>
       </Chapter>

@@ -32,7 +32,7 @@ export function HomeHero() {
         <h1 className="typo-hero mt-5 text-on-dark">{company.headline}</h1>
         <p className="typo-lead mt-5 text-body-muted">{company.lead}</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <PillLink href="/about">Learn more</PillLink>
+          <PillLink href="/injection-moulding">Injection moulding</PillLink>
           <PillLink href="/contact" variant="secondary">
             Get a quotation
           </PillLink>

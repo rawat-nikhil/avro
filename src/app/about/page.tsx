@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { about, company, stats } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
@@ -9,10 +9,7 @@ import {
   ChapterInner,
 } from "@/components/sections/Chapter";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: about.title,
-};
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (
@@ -20,6 +17,7 @@ export default function AboutPage() {
       <Chapter tone="light">
         <ChapterInner wide>
           <ChapterHeader
+            as="h1"
             eyebrow={about.eyebrow}
             title={about.title}
             tagline={company.lead}

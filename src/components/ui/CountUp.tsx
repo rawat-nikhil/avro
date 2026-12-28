@@ -21,10 +21,7 @@ export function CountUp({
   duration?: number;
   delay?: number;
 }) {
-  const parsed = parseStat(value);
-  const [display, setDisplay] = useState(
-    parsed ? `0${parsed.suffix}` : value,
-  );
+  const [display, setDisplay] = useState(value);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
@@ -78,7 +75,7 @@ export function CountUp({
     };
   }, [value, duration, delay]);
 
-  if (!parsed) return <>{value}</>;
+  if (!parseStat(value)) return <>{value}</>;
 
   return (
     <span ref={ref}>

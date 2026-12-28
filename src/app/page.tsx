@@ -7,6 +7,10 @@ import {
   HomeStats,
 } from "@/components/sections/HomeFilm";
 
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("/");
+
 export default function Home() {
   return (
     <>
