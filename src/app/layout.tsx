@@ -17,7 +17,6 @@ export const metadata: Metadata = {
     template: `%s — ${company.shortName}`,
   },
   description: company.lead,
-  icons: { icon: "/images/logo.jpg" },
   openGraph: {
     title: company.name,
     description: company.headline,

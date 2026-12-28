@@ -23,11 +23,11 @@ export function GlobalNav() {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/images/logo.jpg"
+            src="/images/avro-compact.svg"
             alt="AVRO home"
-            width={120}
-            height={59}
-            className="h-10 w-auto"
+            width={408}
+            height={192}
+            className="h-11 w-auto"
             priority
           />
         </Link>

@@ -4,6 +4,7 @@ import {
   company,
   engagementSteps,
   homeChapters,
+  homeShowcase,
   stats,
 } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
@@ -13,7 +14,7 @@ export function HomeHero() {
   return (
     <Chapter tone="black" padded={false} className="relative min-h-hero overflow-hidden">
       <Image
-        src="/images/hardtop-seal.jpg"
+        src="/images/cavity-machining.jpg"
         alt=""
         fill
         sizes="100vw"
@@ -74,9 +75,35 @@ export function HomeChapterLinks() {
   );
 }
 
-export function HomeStats() {
+export function HomeShowcase() {
   return (
     <Chapter tone="parchment">
+      <ChapterInner wide className="grid gap-10 laptop:grid-cols-2">
+        {homeShowcase.map((item) => (
+          <figure key={item.src}>
+            <div className="relative aspect-video overflow-hidden rounded-lg">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 1068px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-6">
+              <p className="typo-body-strong text-ink">{item.title}</p>
+              <p className="typo-body mt-2 text-ink-muted-80">{item.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </ChapterInner>
+    </Chapter>
+  );
+}
+
+export function HomeStats() {
+  return (
+    <Chapter tone="light">
       <ChapterInner wide>
         <ul className="grid gap-10 tablet:grid-cols-4">
           {stats.map((s) => (

@@ -7,6 +7,7 @@ import {
   ChapterHeader,
   ChapterInner,
 } from "@/components/sections/Chapter";
+import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -39,7 +40,12 @@ export default function ProductsPage() {
             />
             <div className="mt-12 grid gap-6 phone:grid-cols-2 laptop:grid-cols-4">
               {story.images.map((img) => (
-                <figure key={img.src}>
+                <figure
+                  key={img.src}
+                  className={cn(
+                    "feature" in img && img.feature && "phone:col-span-2 laptop:col-span-2",
+                  )}
+                >
                   <ProductImage
                     src={img.src}
                     alt={img.alt}

@@ -3,6 +3,7 @@ import {
   HomeContactCta,
   HomeEngagement,
   HomeHero,
+  HomeShowcase,
   HomeStats,
 } from "@/components/sections/HomeFilm";
 
@@ -11,6 +12,7 @@ export default function Home() {
     <>
       <HomeHero />
       <HomeChapterLinks />
+      <HomeShowcase />
       <HomeStats />
       <HomeEngagement />
       <HomeContactCta />

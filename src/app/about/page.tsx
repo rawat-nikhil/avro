@@ -51,11 +51,11 @@ export default function AboutPage() {
       <Chapter tone="parchment">
         <ChapterInner className="flex flex-col items-center text-center">
           <Image
-            src="/images/logo.jpg"
+            src="/images/avro.svg"
             alt={company.name}
-            width={240}
-            height={118}
-            className="h-16 w-auto"
+            width={418}
+            height={209}
+            className="h-auto w-64 max-w-full"
           />
           <p className="typo-tagline mt-6 text-ink">{company.name}</p>
           <p className="typo-body mt-2 text-ink-muted-80">{company.tagline}</p>

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
+  infrastructureMachining,
   machining,
   moulding,
   plantUtilities,
 } from "@/lib/content";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { StatCard } from "@/components/ui/Card";
 import {
   Chapter,
@@ -38,6 +40,17 @@ export default function InfrastructurePage() {
         </ChapterInner>
       </Chapter>
 
+      <Chapter tone="dark-2">
+        <ChapterInner wide>
+          <ChapterHeader
+            eyebrow={infrastructureMachining.eyebrow}
+            title={infrastructureMachining.title}
+            onDark
+          />
+          <MachiningGallery />
+        </ChapterInner>
+      </Chapter>
+
       <Chapter tone="dark">
         <ChapterInner wide>
           <ChapterHeader
@@ -62,6 +75,34 @@ export default function InfrastructurePage() {
         </ChapterInner>
       </Chapter>
     </>
+  );
+}
+
+function MachiningGallery() {
+  return (
+    <div className="mt-16 space-y-8">
+      <ShopImage
+        src="/images/vmc-studio.jpg"
+        alt="Vertical machining centre in an enclosed production cell"
+      />
+      <div className="grid gap-8 laptop:grid-cols-split-md laptop:items-start">
+        <p className="typo-body text-body-muted">{infrastructureMachining.body}</p>
+        <div className="grid gap-6 phone:grid-cols-2">
+          <ProductImage
+            src="/images/coolant-cut.jpg"
+            alt="Coolant and chips at a cutter during VMC machining"
+            width={900}
+            height={600}
+          />
+          <ProductImage
+            src="/images/cavity-machining.jpg"
+            alt="End mill machining a mould cavity"
+            width={900}
+            height={600}
+          />
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -66,11 +66,11 @@ export default function ContactPage() {
               <Row label="GSTIN" value={company.gstin} />
             </dl>
             <Image
-              src="/images/logo.jpg"
+              src="/images/avro.svg"
               alt={company.name}
-              width={240}
-              height={118}
-              className="mt-10 h-14 w-auto"
+              width={418}
+              height={209}
+              className="mt-10 h-auto w-64 max-w-full"
             />
             <p className="typo-caption mt-3 text-ink-muted-80">
               {company.name} — {company.tagline}

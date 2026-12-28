@@ -34,17 +34,17 @@ export const homeChapters = [
     href: "/infrastructure",
     eyebrow: "Infrastructure",
     title: "One of the best tool rooms in Delhi-NCR.",
-    image: "/images/tool-room.jpg",
-    alt: "AVRO tool room with VMCs, EDM and assembly benches",
-    width: 1672,
-    height: 941,
+    image: "/images/vmc-studio.jpg",
+    alt: "Vertical machining centre in an enclosed production cell",
+    width: 1600,
+    height: 900,
   },
   {
     href: "/engineering",
     eyebrow: "Design & engineering",
     title: "Engineered before it is machined.",
-    image: "/images/cad-slider.jpg",
-    alt: "Slider and insert detail designed in CATIA V5",
+    image: "/images/four-cavity-studio.jpg",
+    alt: "Four-cavity injection mould with polished cavities and leader pins",
     width: 1600,
     height: 900,
   },
@@ -52,9 +52,9 @@ export const homeChapters = [
     href: "/products",
     eyebrow: "Products",
     title: "From our toolroom to the sealing line.",
-    image: "/images/extrusion-dies.jpg",
-    alt: "Wire-cut rubber extrusion dies",
-    width: 1200,
+    image: "/images/sealing-family.jpg",
+    alt: "EPDM sealing profiles, corner joints and plastic push clips",
+    width: 1600,
     height: 900,
   },
   {
@@ -67,6 +67,32 @@ export const homeChapters = [
     height: 900,
   },
 ] as const;
+
+export const homeShowcase = [
+  {
+    src: "/images/core-cavity-part.jpg",
+    alt: "Injection mould core and cavity with a moulded housing",
+    title: "The tool and the article.",
+    caption:
+      "Core and cavity, finished together, with the moulded part they produce.",
+  },
+  {
+    src: "/images/die-and-profile.jpg",
+    alt: "Extrusion die beside the EPDM profile it forms",
+    title: "The die and the section it cuts.",
+    caption:
+      "An extrusion die beside the EPDM profile it is built to form.",
+  },
+] as const;
+
+export const infrastructureMachining = {
+  eyebrow: "Machining",
+  title: "Cavities cut on our own VMCs.",
+  body: "Three vertical machining centres in-house, a fourth being added, with tables from 600 × 400 to 1000 × 600 mm. Die-sinking EDM, surface grinding and bench work sit on the same floor, so a cavity does not leave the building between operations.",
+} as const;
+
+export const engineeringToolLifeCaption =
+  "Core, cavity and the moulded article. Lifters, wall sections and inserts are sized for tool life before the first chip is cut.";
 
 export const engineeringPage = {
   eyebrow: "Design & engineering",
@@ -99,9 +125,15 @@ export const engagementSteps = [
 export const productStories = [
   {
     eyebrow: "Extrusion & seals",
-    title: "Dies and profiles for EPDM sealing lines.",
-    body: "Wire-cut rubber extrusion dies, moulded corner joints on extruded seal, and EPDM profile development for hood, door and tailgate programs.",
+    title: "A die, and the seal it is meant to form.",
+    body: "Extrusion dies for EPDM hood, door and tailgate seals, cut for a balanced section. Corner joints and loose profiles are moulded and developed on the same programs.",
     images: [
+      {
+        src: "/images/die-and-profile.jpg",
+        alt: "Extrusion die beside the EPDM profile it forms",
+        caption: "Extrusion die and EPDM section",
+        feature: true,
+      },
       {
         src: "/images/extrusion-dies.jpg",
         alt: "Wire-cut rubber extrusion dies",
@@ -121,9 +153,15 @@ export const productStories = [
   },
   {
     eyebrow: "Moulded components",
-    title: "Clips, covers and in-house tooling for seal assemblies.",
-    body: "Injection-moulded clips and fasteners, textured and gloss cover plates, plus preforming and end-cap tooling designed on our floor.",
+    title: "Clips, corners and profiles for the sealing line.",
+    body: "Push clips and fasteners, moulded corner joints, and extruded sections. Cover plates in textured and gloss finishes, plus preforming and end-cap tools designed in-house.",
     images: [
+      {
+        src: "/images/sealing-family.jpg",
+        alt: "EPDM profiles, corner joints and plastic push clips",
+        caption: "Sealing profiles, corners and clips",
+        feature: true,
+      },
       {
         src: "/images/push-clips.jpg",
         alt: "Plastic push clips and fasteners",
@@ -153,9 +191,30 @@ export const productStories = [
   },
   {
     eyebrow: "Injection & die-cast moulds",
-    title: "Complete mould builds ready for trial.",
-    body: "Plastic injection moulds and aluminium die-casting tools built, assembled and corrected in-house before dispatch.",
+    title: "Multi-cavity tools, built as a matched pair.",
+    body: "Stacked moulds with polished cavities and leader pins. Core and cavity halves that close on the same part, in two-plate and multi-cavity layouts, including aluminium die-casting tools.",
     images: [
+      {
+        src: "/images/four-cavity-studio.jpg",
+        alt: "Four-cavity injection mould on a dark studio background",
+        caption: "Four-cavity stacked mould",
+        feature: true,
+      },
+      {
+        src: "/images/four-cavity-stack.jpg",
+        alt: "Four-cavity injection mould with leader pins",
+        caption: "Four-cavity mould, assembled stack",
+      },
+      {
+        src: "/images/six-cavity-studio.jpg",
+        alt: "Six-cavity core and cavity with moulded parts",
+        caption: "Six-cavity core and cavity",
+      },
+      {
+        src: "/images/six-cavity-halves.jpg",
+        alt: "Six-cavity mould halves with moulded components",
+        caption: "Six-cavity halves with parts",
+      },
       {
         src: "/images/plastic-mould.jpg",
         alt: "Complete plastic injection mould",

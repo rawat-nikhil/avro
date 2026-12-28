@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   engineering,
   engineeringPage,
+  engineeringToolLifeCaption,
   screenToSteel,
 } from "@/lib/content";
 import { PillLink } from "@/components/ui/Button";
@@ -29,10 +30,23 @@ export default function EngineeringPage() {
             tagline={engineeringPage.heroTagline}
           />
           <div className="mt-16 grid items-start gap-12 laptop:grid-cols-split-md">
-            <div className="grid gap-5 phone:grid-cols-2">
-              {engineering.map((item) => (
-                <UtilityCard key={item.title} title={item.title} body={item.body} />
-              ))}
+            <div className="space-y-8">
+              <div className="grid gap-5 phone:grid-cols-2">
+                {engineering.map((item) => (
+                  <UtilityCard key={item.title} title={item.title} body={item.body} />
+                ))}
+              </div>
+              <div>
+                <ProductImage
+                src="/images/core-cavity-part.jpg"
+                alt="Injection mould core and cavity with a moulded housing"
+                width={1600}
+                height={900}
+                />
+                <p className="typo-caption mt-4 text-ink-muted-48">
+                  {engineeringToolLifeCaption}
+                </p>
+              </div>
             </div>
             <div>
               <ProductImage
@@ -94,8 +108,8 @@ export default function EngineeringPage() {
             />
             <div className="grid gap-6">
               <ProductImage
-                src="/images/cad-slider.jpg"
-                alt="Four-up CATIA views of slider and insert detail"
+                src="/images/four-cavity-studio.jpg"
+                alt="Four-cavity injection mould with polished cavities and leader pins"
                 width={1600}
                 height={900}
               />
